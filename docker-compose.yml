@@ -1,0 +1,60 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: dfs-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: dfs_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  minio1:
+    image: minio/minio
+    container_name: dfs-minio1
+    restart: unless-stopped
+    command: server /data --console-address ":9011"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9001:9000"
+      - "9011:9011"
+    volumes:
+      - minio1_data:/data
+
+  minio2:
+    image: minio/minio
+    container_name: dfs-minio2
+    restart: unless-stopped
+    command: server /data --console-address ":9022"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9002:9000"
+      - "9022:9022"
+    volumes:
+      - minio2_data:/data
+
+  minio3:
+    image: minio/minio
+    container_name: dfs-minio3
+    restart: unless-stopped
+    command: server /data --console-address ":9033"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9003:9000"
+      - "9033:9033"
+    volumes:
+      - minio3_data:/data
+
+volumes:
+  mysql_data:
+  minio1_data:
+  minio2_data:
+  minio3_data:
